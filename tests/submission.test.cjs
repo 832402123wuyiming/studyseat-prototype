@@ -15,7 +15,7 @@ test('GitHub export is self-contained, matches source hashes, excludes unrelated
   execFileSync(python,[path.join(root,'scripts/prepare-github.py'),'--output',output]);
   const manifest=JSON.parse(fs.readFileSync(path.join(output,'SUBMISSION_MANIFEST.json'),'utf8'));
   for(const file of manifest.files){assert.equal(createHash('sha256').update(fs.readFileSync(path.join(output,file.path))).digest('hex'),file.sha256,file.path);assert(fs.readFileSync(path.join(root,file.path)).equals(fs.readFileSync(path.join(output,file.path))));}
-  for(const name of ['alpha/README.md','alpha/studyseat/api.py','alpha/studyseat/schema.sql','alpha/studyseat/static/brand-mark.svg','alpha/docs/API-v1.md','alpha/tests/test_foundation.py','alpha/docs/StudySeat-Alpha-Phase4-Blog.docx'])assert(fs.existsSync(path.join(output,name)),name);
+  for(const name of ['alpha/README.md','alpha/studyseat/api.py','alpha/studyseat/schema.sql','alpha/studyseat/static/brand-mark.svg','alpha/docs/API-v1.md','alpha/tests/test_foundation.py','alpha/docs/StudySeat-Alpha-Phase4-Blog.docx','alpha/evidence/beta-day2/managed-browser/guide-final.jpg'])assert(fs.existsSync(path.join(output,name)),name);
   assert(manifest.files.some(file=>file.path==='alpha/studyseat/static/brand-mark.svg'),'live logo is exported before any rebuild');
   const word='alpha/docs/StudySeat-Alpha-Phase4-Blog.docx';
   assert(fs.readFileSync(path.join(output,word)).equals(fs.readFileSync(path.join(root,word))),'exported Word content matches source');
@@ -33,7 +33,9 @@ test('Alpha export allowlist excludes runtime and unrelated data',()=>{
  const python=process.env.STUDYSEAT_PYTHON||'python3';
  try {
   for(const name of ['alpha/instance/private.py','alpha/.venv/leak.py','alpha/studyseat/__pycache__/leak.py','alpha/private.txt','alpha/.env','alpha/docs/private.docx','alpha/scripts/private.docx']){const file=path.join(temporary,name);fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,'secret');}
+  const screenshot=path.join(temporary,'alpha/evidence/beta/screenshot.jpg');fs.mkdirSync(path.dirname(screenshot),{recursive:true});fs.writeFileSync(screenshot,Buffer.from([0xff,0xd8,0xff,0xd9]));
   const selected=JSON.parse(execFileSync(python,['-c',"import importlib.util,json,pathlib,sys; s=importlib.util.spec_from_file_location('exporter',sys.argv[1]); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); print(json.dumps(m.selected_files(pathlib.Path(sys.argv[2]))))",path.join(root,'scripts/prepare-github.py'),temporary],{encoding:'utf8'}));
   for(const file of selected)assert(!file.includes('leak')&&!file.includes('private')&&!file.endsWith('/.env'),file);
+  assert(selected.includes('alpha/evidence/beta/screenshot.jpg'),'JPEG browser evidence is exported');
  } finally {fs.rmSync(temporary,{recursive:true,force:true});}
 });

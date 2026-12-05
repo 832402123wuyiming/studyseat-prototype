@@ -148,7 +148,7 @@ async function write(path, body) {
 
 function errorText(error) {
   if (error instanceof Stale) return '';
-  const next = {
+  const next = error.obsoleteAction ? '请点击“查看最新预约”，再按当前状态选择可用操作。' : {
     NETWORK_UNCERTAIN: '操作结果尚未确认。请保留当前内容，恢复连接后使用原按钮重试，或到“预约”刷新核对结果。',
     DATABASE_BUSY: '请稍后使用原按钮重试，无需重复填写。',
     RESERVATION_CONFLICT: '请重新查询座位；若本人在此时段已有预约，请到“预约”查看，或更换时段。',
@@ -198,6 +198,10 @@ function showSheet({ title, content, cancel = '关闭', confirm, submit, onCance
       if (value && original.isConnected) {
         errorBox.textContent = value;
         errorBox.hidden = false;
+        if (error.obsoleteAction) {
+          original.hidden = true;
+          cancelButton.textContent = '查看最新预约';
+        }
       }
       if (original.isConnected) original.disabled = cancelButton.disabled = false;
     }
@@ -868,7 +872,12 @@ function paintBookings() {
           message(`${title}已完成。`);
           await loadRecords();
         } catch (error) {
-          if (error.status === 409) await loadRecords();
+          if (error.status === 409) {
+            await loadRecords();
+            const latest = records?.find(record => record.id === id);
+            error.obsoleteAction = error.code === 'STALE_RESERVATION'
+              || Boolean(latest && !actions[latest.status]?.some(([key]) => key === action));
+          }
           throw error;
         }
       },

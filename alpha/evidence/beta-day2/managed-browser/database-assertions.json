@@ -1,0 +1,36 @@
+{
+  "lost_receipt": {
+    "record": {
+      "id": "039a9169-4c25-4c25-b520-0e5235f3c87b",
+      "status": "PENDING_CHECKIN",
+      "checked_in_at": null,
+      "ended_at": null
+    },
+    "audits": {
+      "RESERVATION_CREATED": 1
+    }
+  },
+  "busy_retry": {
+    "record": {
+      "id": "11601e85-520e-413d-98bd-f66292cbf0a8",
+      "status": "PENDING_CHECKIN",
+      "checked_in_at": null,
+      "ended_at": null
+    },
+    "audits": {
+      "RESERVATION_CREATED": 1
+    }
+  },
+  "expired": {
+    "record": {
+      "id": "209c182c-1821-41f1-bc9a-99aa5fb9b60d",
+      "status": "EXPIRED",
+      "checked_in_at": null,
+      "ended_at": "2026-12-05T01:15:00.000000Z"
+    },
+    "audits": {
+      "CHECKIN_EXPIRED": 1,
+      "RESERVATION_CREATED": 1
+    }
+  }
+}

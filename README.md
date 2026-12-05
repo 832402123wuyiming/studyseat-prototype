@@ -1,10 +1,12 @@
-# Study Seat 知行有座 · 智慧校园自习室预约与座位管理原型
+# Study Seat 知行有座 · 自习室预约与座位管理
 
-## Alpha 预约阶段开发入口
+## Beta 成品开发入口
 
-11 月 21—22 日范围的 Flask + SQLite 实现在 [alpha/README.md](alpha/README.md)。包含真实登录、服务端角色与归属校验、数据库初始化、持久化验证和测试证据。Windows 可在 `alpha/` 执行 `./start.ps1 -Python '你的 Python 3.10+ 路径'` 启动。
+当前成品由 Flask 与 SQLite 提供共享业务数据，包含登录、选座预约、取消、签到、暂离/返回、结束、管理规则、开放安排、资源关闭和审计。启动方式见 [alpha/README.md](alpha/README.md)。Windows 可在 `alpha/` 执行 `./start.ps1 -Python '你的 Python 3.10+ 路径'`，再访问本机服务首页。
 
-预约创建、取消、签到和资源关闭属于后续阶段。下文保留原型历史说明；静态原型与 Alpha 服务是两个独立入口，原型演示数据不代表后端已实现。
+阶段二增加首次使用指南、冲突与异常恢复提示，说明及验证记录见 [Beta 阶段二](alpha/docs/BETA-DAY2.md)。下文保留静态原型的历史说明；查看本轮成品请启动 Flask 服务，直接打开 `deploy/` 展示的是历史模拟原型。
+
+## 历史静态原型说明
 
 软件工程实践课程 · 原型设计作业 · 知行有座队
 

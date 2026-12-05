@@ -1,0 +1,14 @@
+[
+  {
+    "event": "committed_receipt_lost",
+    "reservation_id": "039a9169-4c25-4c25-b520-0e5235f3c87b"
+  },
+  {
+    "event": "conflict_held",
+    "status": 409
+  },
+  {
+    "event": "conflict_released",
+    "status": 409
+  }
+]

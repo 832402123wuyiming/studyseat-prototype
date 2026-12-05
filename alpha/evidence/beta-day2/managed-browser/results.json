@@ -1,0 +1,107 @@
+{
+  "result": "passed",
+  "method": "Managed browser Playwright UI walkthrough; private file-controlled test clock and fault fixtures; real Flask/SQLite service",
+  "browser": "ChatGPT in-app browser (managed; engine version not exposed)",
+  "checks": [
+    {
+      "name": "first-use-guide-and-next-actions",
+      "result": "passed",
+      "actual": "指南可展开，两入口分别进入找座和本人预约",
+      "screenshots": [
+        "guide-final.jpg"
+      ]
+    },
+    {
+      "name": "competing-booking-recovery",
+      "result": "passed",
+      "actual": "真实冲突后显示重新查询/查看本人预约；重新查询后占用座位不可选，更换座位创建成功",
+      "screenshots": [
+        "booking-conflict.jpg",
+        "booking-success.jpg"
+      ]
+    },
+    {
+      "name": "lost-receipt-idempotent-retry",
+      "result": "passed",
+      "actual": "服务已提交但成功响应体丢失；保留原内容重试返回原预约，核对一条预约与一条创建审计",
+      "screenshots": [
+        "lost-receipt.jpg",
+        "lost-receipt-recovered.jpg"
+      ]
+    },
+    {
+      "name": "late-conflict-preserves-new-route",
+      "result": "passed",
+      "actual": "真实409被服务端暂存，切换首页后释放；首页与指南保留，未出现旧错误",
+      "screenshots": [
+        "late-conflict-home-preserved.jpg"
+      ]
+    },
+    {
+      "name": "closure-in-use",
+      "result": "passed",
+      "actual": "预览列出使用中及待签到记录；确认入口隐藏；未创建关闭或取消审计",
+      "screenshots": [
+        "closure-in-use.jpg"
+      ]
+    },
+    {
+      "name": "closure-on-leave",
+      "result": "passed",
+      "actual": "预览列出暂离中及待签到记录；确认入口隐藏；待签到记录保持原状态",
+      "screenshots": [
+        "closure-on-leave.jpg"
+      ]
+    },
+    {
+      "name": "checkin-before-end",
+      "result": "passed",
+      "actual": "09:00–09:15预约在09:14:59.999999签到成功，持久化精确时间",
+      "screenshots": [
+        "checkin-before-end.jpg"
+      ]
+    },
+    {
+      "name": "checkin-at-end",
+      "result": "passed",
+      "actual": "同09:00–09:15场景到09:15拒绝，记录过期且仅一条过期审计；修复后隐藏无效确认并显示查看最新预约",
+      "screenshots": [
+        "checkin-end-final.jpg"
+      ]
+    },
+    {
+      "name": "layout-375",
+      "result": "passed",
+      "actual": "375宽度下页面与main均无水平溢出",
+      "screenshots": [
+        "guide-375.jpg"
+      ]
+    },
+    {
+      "name": "layout-390",
+      "result": "passed",
+      "actual": "390宽度下页面与main均无水平溢出",
+      "screenshots": [
+        "guide-390.jpg"
+      ]
+    },
+    {
+      "name": "database-busy-retry",
+      "result": "passed",
+      "actual": "真实SQLite写锁导致503，提示保留原内容重试；锁释放后创建成功",
+      "screenshots": [
+        "database-busy.jpg",
+        "database-busy-recovered.jpg"
+      ]
+    }
+  ],
+  "scope": "Stage 2 product UI checks; separate from the standalone Chromium automation runner",
+  "baseline": "404512446ffbb8a125df9cede83c7b0686196282",
+  "source_sha256": {
+    "alpha/studyseat/static/prototype.js": "a92653c70758314d48c6ad5cab9be5214cf68c95389f3896cd18fa36e37ff9c1",
+    "alpha/studyseat/static/prototype-admin.js": "90c315cb7488301ea649e7e4e5452c4103172871fd3c752e2ab9de48ee1a1fb4",
+    "alpha/tests/beta-guidance-browser.cjs": "b77947d0edf3240f359877212c991ff1e31216fc085f7942977b392782a48252"
+  },
+  "uncaught_console_errors": [],
+  "formal_non_author_acceptance": "not_part_of_developer_self_check"
+}

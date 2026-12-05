@@ -252,7 +252,9 @@ async function main() {
       const response = waitPost(b, `/reservations/${shortB.id}/check-in`);
       await click(b, '#sheet-confirm');
       assert.equal((await response).status(), 409);
-      await visibleText(b, '#sheet-error', '点击“刷新预约”');
+      await visibleText(b, '#sheet-error', '点击“查看最新预约”');
+      assert(!(await b.locator('#sheet-confirm').isVisible()));
+      assert.equal(await b.locator('#sheet-cancel').innerText(), '查看最新预约');
       await screenshot(b, 'checkin-at-end-recovery');
       await click(b, '#sheet-cancel');
       await click(b, '#reload-bookings');

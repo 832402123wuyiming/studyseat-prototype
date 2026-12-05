@@ -1,0 +1,25 @@
+{
+  "result": "passed",
+  "executed_at": "2026-12-05T07:09:53.675512+00:00",
+  "service_pids": [
+    84819,
+    84820
+  ],
+  "worker_pids": [
+    84821,
+    84822
+  ],
+  "checks": [
+    "real v1 reservation/audit migrated to v5 without loss",
+    "HTTP checkin/leave",
+    "session and leave state survive service restart",
+    "same leave key retains original deadline after restart",
+    "return/finish/replay",
+    "two independent timeout CLI processes while service stopped",
+    "one timeout and one audit"
+  ],
+  "worker_outputs": [
+    "Reconciled 1 reservations",
+    "Reconciled 0 reservations"
+  ]
+}

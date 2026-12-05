@@ -1,0 +1,22 @@
+{
+  "executed_at": "2026-12-05T07:09:51.846357+00:00",
+  "result": "passed",
+  "first_pid": 84804,
+  "second_pid": 84805,
+  "checks": [
+    "HTTP health",
+    "student login",
+    "database write",
+    "process restart",
+    "session restored",
+    "note restored",
+    "reservation and session restored across real process restart",
+    "reservation survives relogin",
+    "create replay returns original reservation",
+    "duplicate cancel preserves original receipt and single audit",
+    "student B can reserve released interval",
+    "admin shares audit data"
+  ],
+  "scope": "Real persisted reservations and foundation persistence notes",
+  "reservation_id": "5829a6ab-db8e-40ce-9058-7428ef2d31e6"
+}

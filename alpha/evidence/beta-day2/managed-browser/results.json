@@ -93,6 +93,14 @@
         "database-busy.jpg",
         "database-busy-recovered.jpg"
       ]
+    },
+    {
+      "name": "checkin-too-early-keeps-retry",
+      "result": "passed",
+      "actual": "窗口未开放时仍为待签到，保留确认签到与返回；不会被过期操作修复误判为终态",
+      "screenshots": [
+        "checkin-too-early-retry-retained.jpg"
+      ]
     }
   ],
   "scope": "Stage 2 product UI checks; separate from the standalone Chromium automation runner",

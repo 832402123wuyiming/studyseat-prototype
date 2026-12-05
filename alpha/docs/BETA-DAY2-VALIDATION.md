@@ -1,18 +1,19 @@
 # Beta 阶段二成品完善验证记录
 
-日期：2026-12-05（北京时间）。上游 main 已核实为 `3e32f4d`，当前分支基于该版本。本轮参考四份用户提供的 Word 材料，完成规则说明、首次使用引导、失败恢复以及过期操作恢复。
+日期：2026-12-05（北京时间）。上游 main 已核实为 `3e32f4d`，当前分支基于该版本。最终固定代码版本为 `9a7da7a9ff29b16563499356b2ea2d36169e9eb5`。本轮参考四份用户提供的 Word 材料，完成规则说明、首次使用引导、失败恢复以及过期操作恢复。
 
 ## 实际检查
 
 | 检查 | 结果 | 证据 |
 | --- | --- | --- |
-| 后端全量 pytest | 207 通过，0 失败，0 跳过 | [JUnit](../evidence/beta-day2/resume-backend.xml) |
-| Ruff、格式及 JS 语法 | 通过；最终固定版本复跑见补充报告 | [静态结果](../evidence/beta-day2/static-checks.json) |
-| 历史静态原型 Node 测试 | 71 通过，0 失败，0 跳过；最终复跑见补充报告 | [日志](../evidence/beta-day2/prototype-tests.txt) |
-| 阶段二受管浏览器 | 11 个场景通过，实际页面、真实 Flask/SQLite、私有测试时钟及故障夹具 | [结果与截图](../evidence/beta-day2/managed-browser/results.json) |
+| 后端全量 pytest | 207 通过，0 失败，0 跳过 | [JUnit](../evidence/beta-day2/final-service/pytest.xml) |
+| Ruff、格式及 JS 语法 | 通过 | [固定版本总报告](../evidence/beta-day2/final-service/verification.json) |
+| 历史静态原型 Node 测试 | 71 通过，0 失败，0 跳过 | [日志](../evidence/beta-day2/final-service/prototype-tests.txt) |
+| 阶段二受管浏览器 | 12 个场景通过，实际页面、真实 Flask/SQLite、私有测试时钟及故障夹具 | [结果与截图](../evidence/beta-day2/managed-browser/results.json) |
+| 进程与 HTTP | 真实双进程重启、超时 worker 恢复及 HTTP 负载检查均通过 | [重启](../evidence/beta-day2/final-service/restart/process-smoke.json)、[超时进程](../evidence/beta-day2/final-service/restart/phase3-process-smoke.json)、[HTTP](../evidence/beta-day2/final-service/http/performance.json) |
 | 数据一致性 | 回执丢失和锁忙重试各仅一条预约、一条创建审计；结束拒绝仅一次过期审计 | [数据库断言](../evidence/beta-day2/managed-browser/database-assertions.json) |
 
-后端、静态原型与浏览器分别统计，不合并成统一通过率。早期 `backend.xml` 的 202 通过/2 失败为历史受限环境记录；当前 `resume-backend.xml` 的全量 207 项已通过。
+后端、静态原型与浏览器分别统计，不合并成统一通过率。早期 `backend.xml` 的 202 通过/2 失败为历史受限环境记录；后续全量复跑及最终固定版本的 207 项均已通过。
 
 ## 页面与规则结果
 
@@ -24,6 +25,7 @@
 6. 使用中和暂离中分别阻止整次关闭；预览显示活动与待签到记录，隐藏确认入口；待签到记录和审计不被修改。
 7. 09:00–09:15 预约在 09:14:59.999999 签到成功，保存六位微秒时间。09:15:00 拒绝并保存 EXPIRED，重放不重复审计。
 8. 发现过期弹窗保留无效确认入口后，修复为隐藏旧确认并提供“查看最新预约”。在相同 09:00–09:15 场景重新验证通过。
+9. 签到窗口尚未开放时保留有效的稍后重试入口，预约仍为待签到，没有被过期处理误判。
 
 原型界面及共享业务数据保留。规则口径见 [SRS 增补](SRS-BETA-DECISIONS.md)。
 
@@ -34,3 +36,9 @@
 独立 Chrome 进程在当前沙箱中被终止，提权申请被自动策略拒绝；原独立浏览器启动失败报告保留在 `resume-browser-1/`。受管浏览器结果不能写成该独立 Chrome 套件已运行。Windows/Edge、真实手机、正式团队非作者验收、发布与后续恢复演练不属于本次已完成的自检结果。
 
 本记录为成品开发的技术核验材料；成员工时、会议记录、团队规则批准及正式签字仍应由实际参与者填写。
+
+## 版本核对与交付
+
+固定版本自动检查的 11 个命令组全部返回 0，报告同时记录 12 项受管浏览器场景及完整源码 SHA-256。后续文档与证据归档提交不改变该版本的受测源码。
+
+[成品运行与交接](BETA-DAY2.md)；[根目录入口说明](../../README.md)。本机预览为 `http://127.0.0.1:5068/`，使用正常服务时间与独立成品演示库；已停止受控时钟和故障测试实例。

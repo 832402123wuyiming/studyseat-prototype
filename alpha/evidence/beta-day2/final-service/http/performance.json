@@ -1,0 +1,63 @@
+{
+  "executed_at": "2026-12-05T07:09:58.012354+00:00",
+  "transport": "loopback HTTP, threaded Werkzeug, SQLite WAL file, independent sessions",
+  "scope": "312 seeded seats; 20 synthetic students; login excluded; one run per load level",
+  "limits": "Not production WSGI, not Internet latency, not a 100-user capacity acceptance test",
+  "reports": [
+    {
+      "name": "seat-query",
+      "workers": 1,
+      "requests": 100,
+      "seconds": 0.213,
+      "requests_per_second": 468.65,
+      "p50_ms": 2.04,
+      "p95_ms": 2.55,
+      "max_ms": 3.55,
+      "http_status": {
+        "200": 100
+      }
+    },
+    {
+      "name": "seat-query",
+      "workers": 10,
+      "requests": 100,
+      "seconds": 0.681,
+      "requests_per_second": 146.86,
+      "p50_ms": 69.41,
+      "p95_ms": 84.64,
+      "max_ms": 105.21,
+      "http_status": {
+        "200": 100
+      }
+    },
+    {
+      "name": "seat-query",
+      "workers": 20,
+      "requests": 100,
+      "seconds": 0.943,
+      "requests_per_second": 106.01,
+      "p50_ms": 160.86,
+      "p95_ms": 226.79,
+      "max_ms": 242.24,
+      "http_status": {
+        "200": 100
+      }
+    },
+    {
+      "name": "same-seat-competition",
+      "workers": 20,
+      "requests": 20,
+      "seconds": 0.13,
+      "requests_per_second": 153.88,
+      "p50_ms": 41.41,
+      "p95_ms": 86.21,
+      "max_ms": 117.06,
+      "http_status": {
+        "409": 19,
+        "201": 1
+      }
+    }
+  ],
+  "database_reservations": 1,
+  "integrity_check": "ok"
+}

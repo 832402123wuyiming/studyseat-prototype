@@ -1,0 +1,31 @@
+from pathlib import Path
+from datetime import datetime
+import json,time
+from flask import request,Response
+from studyseat import create_app,reservations,api
+from werkzeug.serving import make_server
+clock=Path('/tmp/studyseat-beta-managed-clock.txt')
+mode=Path('/tmp/studyseat-beta-managed-mode.txt');mode.write_text('')
+events=Path('/tmp/studyseat-beta-managed-events.jsonl');events.write_text('')
+reservations.now_utc=lambda:datetime.fromisoformat(clock.read_text())
+api.utc_now=lambda:reservations.utc_text(reservations.now_utc())
+app=create_app({'TESTING':True})
+def log(event,**values):
+ with events.open('a') as out: out.write(json.dumps({'event':event,**values})+'\n')
+@app.after_request
+def inject_fixture_fault(response):
+ if request.method=='POST' and request.path=='/api/v1/reservations':
+  fault=mode.read_text()
+  if fault=='empty_success_body' and response.status_code==201:
+   log('committed_receipt_lost',reservation_id=response.get_json()['data']['id'])
+   mode.write_text('')
+   return Response('',status=201,content_type='application/json')
+  if fault=='hold_conflict' and response.status_code==409:
+   log('conflict_held',status=409)
+   deadline=time.monotonic()+90
+   while mode.read_text()=='hold_conflict' and time.monotonic()<deadline: time.sleep(.05)
+   log('conflict_released',status=409)
+ return response
+server=make_server('127.0.0.1',5068,app,threaded=True)
+print('Managed browser fixture ready; only private test files control clock/faults.',flush=True)
+server.serve_forever()

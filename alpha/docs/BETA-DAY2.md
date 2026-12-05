@@ -23,8 +23,8 @@
 
 ## 验证及复现
 
-- 后端完整 pytest 与阶段二新增用例结果见本轮验证记录。
-- 受管浏览器使用真实本地服务完成 11 个场景，含受控时钟、服务端暂存响应、丢失成功响应体和真实数据库锁；结果与截图见 [页面核验](../evidence/beta-day2/managed-browser/README.md)。
+- 固定代码版本 `9a7da7a` 的全量后端 207 项、原型 71 项、静态检查、真实重启/超时进程及 HTTP 检查均通过，完整源码哈希见验证记录。
+- 受管浏览器使用真实本地服务完成 12 个场景，含受控时钟、服务端暂存响应、丢失成功响应体和真实数据库锁；结果与截图见 [页面核验](../evidence/beta-day2/managed-browser/README.md)。
 - 独立 Chrome 自动套件保存在 `alpha/tests/beta-guidance-browser.cjs`；可运行环境中使用以下命令：
 
 ```sh

@@ -2,6 +2,8 @@
 
 基础路径 `/api/v1`，前端与 API 同源。JSON 字段使用 snake_case。成功为 `{"data": ...}`，失败为 `{"error":{"code":"...","message":"..."}}`。时间使用 UTC ISO 8601 `Z` 字符串，页面显示 Asia/Shanghai。
 
+Beta 第二节点补充页面操作引导，HTTP 契约与服务端规则保持原有语义。`RESERVATION_CONFLICT` 对应重新查询/查看本人预约；`STATE_NOT_ALLOWED` 和 `STALE_RESERVATION` 对应刷新状态；`RESOURCE_IN_USE` 对应先处理占用再预览。网络中断不等于服务端未提交，页面重试保留原载荷的幂等键。两项待确认规则的 API、状态与审计预期见 [SRS 候选记录](SRS-BETA-DECISIONS.md)。
+
 账号、密码和验证文本须为有效 UTF-8 文本，不接受 NUL 字符或孤立代理码点；无效输入返回 400。非 ASCII CSRF 值返回 403，不产生服务端异常。健康接口同时检查当前支持的数据库版本和初始化版本记录，异常时返回 503。会话 Cookie 只在数据库事务成功提交后轮换，失败时保留原有效会话。
 
 ## 已实现接口

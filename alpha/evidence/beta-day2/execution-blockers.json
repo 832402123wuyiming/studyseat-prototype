@@ -1,0 +1,29 @@
+{
+  "status": "blocked",
+  "operation": "Start isolated loopback HTTP server for Beta browser verification",
+  "observed_error": "Operation not permitted",
+  "attempts": [
+    "attempt-1",
+    "attempt-2"
+  ],
+  "browser_executed": false,
+  "screenshots_created": false,
+  "full_backend_result": {
+    "passed": 202,
+    "failed": 2,
+    "skipped": 0,
+    "report": "backend.xml"
+  },
+  "focused_result": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "report": "focused-final.xml"
+  },
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "remaining": [
+    "Confirm SRS policy decisions",
+    "Integrate current main / beta/day1-baseline",
+    "Run browser and full verification where local listening is permitted"
+  ]
+}

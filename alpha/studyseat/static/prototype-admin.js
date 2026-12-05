@@ -472,7 +472,7 @@ export function createAdmin(context) {
       content: `<h3>${html(scopeName(preview.target))}</h3><p>${html(windowName(preview.target))}</p>
         <p>${html(preview.target.reason)}</p><p><strong>${list.length}</strong> 条受影响的有效预约</p>
         ${list.map(record => `<article class="card"><p>${html(record.seat_label)} 座 · ${labels[record.status]}</p><small>${html(record.id)}</small></article>`).join('')}
-        ${notice(blockers ? '有使用中或暂离中预约，请先处理再预览。' : '确认后将取消时段内受影响的待签到预约。')}`,
+        ${notice(blockers ? '整次关闭不会保存，待签到预约也不会因此取消。请先现场核实占用情况，由使用者结束使用后返回修改并重新预览。' : '确认后将取消时段内受影响的待签到预约。')}`,
       cancel: '返回修改', onCancel: () => { ++previewVersion; editClosure(); }, confirm: blockers ? undefined : '确认关闭',
       submit: async () => {
         ++adminVersion;
@@ -488,7 +488,7 @@ export function createAdmin(context) {
           if (findClosure(result.id)) closureDetail(result.id);
           message(`资源关闭已保存，取消 ${preview.affected.length} 条待签到预约。`);
         } catch (error) {
-          if (error.code === 'PREVIEW_STALE') { ++previewVersion; editClosure(error.message); return; }
+          if (error.code === 'PREVIEW_STALE') { ++previewVersion; editClosure(errorText(error)); return; }
           throw error;
         } finally {
           writeInProgress = false;

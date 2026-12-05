@@ -1,0 +1,62 @@
+{
+  "ruff-check": {
+    "exit_code": 0,
+    "command": [
+      "/Users/zhouyiheng/Desktop/\u8f6f\u4ef6\u5de5\u7a0b/studyseat\u539f\u578b\u8bbe\u8ba1/studyseat-beta/alpha/.venv/bin/python",
+      "-m",
+      "ruff",
+      "check",
+      "alpha"
+    ]
+  },
+  "ruff-format": {
+    "exit_code": 0,
+    "command": [
+      "/Users/zhouyiheng/Desktop/\u8f6f\u4ef6\u5de5\u7a0b/studyseat\u539f\u578b\u8bbe\u8ba1/studyseat-beta/alpha/.venv/bin/python",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "alpha"
+    ]
+  },
+  "syntax-prototype": {
+    "exit_code": 0,
+    "command": [
+      "/Users/zhouyiheng/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--check",
+      "alpha/studyseat/static/prototype.js"
+    ]
+  },
+  "syntax-admin": {
+    "exit_code": 0,
+    "command": [
+      "/Users/zhouyiheng/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--check",
+      "alpha/studyseat/static/prototype-admin.js"
+    ]
+  },
+  "syntax-beta-browser": {
+    "exit_code": 0,
+    "command": [
+      "/Users/zhouyiheng/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--check",
+      "alpha/tests/beta-guidance-browser.cjs"
+    ]
+  },
+  "prototype-tests": {
+    "exit_code": 0,
+    "command": [
+      "/Users/zhouyiheng/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "--test",
+      "tests/admin-model.test.cjs",
+      "tests/branding.test.cjs",
+      "tests/domain.test.cjs",
+      "tests/prototype.test.cjs",
+      "tests/resources.test.cjs",
+      "tests/submission.test.cjs",
+      "tests/ui-preservation.test.cjs",
+      "tests/unified-session.test.cjs"
+    ]
+  }
+}

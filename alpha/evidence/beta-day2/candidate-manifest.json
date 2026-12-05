@@ -1,0 +1,17 @@
+{
+  "status": "incomplete",
+  "baseline": "3e32f4dfc0a5cebd3e8a2188a73c1289f09103b7",
+  "source_sha256": {
+    "alpha/studyseat/static/prototype.js": "3ca8877bfbdebc169aa1100f4db159e66db6e143fd9356f73067380823e17c00",
+    "alpha/studyseat/static/prototype-admin.js": "90c315cb7488301ea649e7e4e5452c4103172871fd3c752e2ab9de48ee1a1fb4",
+    "alpha/scripts/verify_beta_day2.py": "05a437d2158912f7ca0bbc1ffce763f8c1f10d584137947ef750035150203af1",
+    "alpha/tests/test_beta_rules.py": "378c691489f99d20cedc883c3196e1d8e05c9b5abfab00d0625bd67c0dd6819a",
+    "alpha/tests/test_beta_verifier.py": "ba57ae3b04f8d822ced33dc7ff5ea863dca5de3f87601e72be8a121c065f886e",
+    "alpha/tests/beta-guidance-browser.cjs": "c14d9d970edc9b4eebb13f7ad0c85c1a8961bab4c6c78191fdce934f1d461bb2"
+  },
+  "policy_approval": "pending",
+  "browser_verification": "blocked",
+  "full_backend": "202 passed, 2 failed; before 3 verifier safety tests were added",
+  "focused_tests": "10 passed",
+  "prototype_tests": "71 passed"
+}

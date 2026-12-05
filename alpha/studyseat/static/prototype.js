@@ -117,7 +117,7 @@ async function api(path, body, isCurrent = () => true) {
     envelope = await response.json();
   } catch {
     if (epoch !== identityVersion || !isCurrent()) throw new Stale();
-    throw new Error('暂时无法连接服务，请重试。');
+    throw Object.assign(new Error('暂时无法连接服务。'), { code: 'NETWORK_UNCERTAIN' });
   }
   if (epoch !== identityVersion || !isCurrent()) throw new Stale();
   if (!response.ok) {
@@ -147,7 +147,19 @@ async function write(path, body) {
 }
 
 function errorText(error) {
-  return error instanceof Stale ? '' : error.message;
+  if (error instanceof Stale) return '';
+  const next = {
+    NETWORK_UNCERTAIN: '操作结果尚未确认。请保留当前内容，恢复连接后使用原按钮重试，或到“预约”刷新核对结果。',
+    DATABASE_BUSY: '请稍后使用原按钮重试，无需重复填写。',
+    RESERVATION_CONFLICT: '请重新查询座位；若本人在此时段已有预约，请到“预约”查看，或更换时段。',
+    RESOURCE_UNAVAILABLE: '请重新查询座位，或更换房间与时段。',
+    TIME_INVALID: '请调整日期和时段，再查询可预约座位。',
+    STATE_NOT_ALLOWED: '请关闭提示后点击“刷新预约”，核对当前状态，再选择可用操作。',
+    STALE_RESERVATION: '请关闭提示后点击“刷新预约”，按最新状态重新操作。',
+    PREVIEW_STALE: '请重新预览并核对受影响预约后，再确认关闭。',
+    RESOURCE_IN_USE: '请先现场核实占用情况，由使用者结束使用后重新预览。整次关闭未保存，待签到预约也不会因此取消。',
+  }[error.code];
+  return [error.message, next].filter(Boolean).join(' ');
 }
 
 async function perform(button, task) {
@@ -471,6 +483,18 @@ function renderHome() {
     <p>选择自习室，再选合适的时段与座位。</p>
     <button id="pick-now" class="secondary" type="button"${disabled(!next)}>立即选座</button>
     </section>
+    <details class="card" id="first-use-guide">
+      <summary>首次使用指南</summary>
+      <ol>
+        <li>选择自习室和北京时间的日期、时段，点击“查询可预约座位”。</li>
+        <li>选择座位，核对预约与签到规则，再确认预约。出现成功凭证后可到“预约”查看。</li>
+        <li>到场后从“预约”签到；临时离开时选择“暂离”，并在截止前返回。离开前选择“结束使用”。</li>
+        <li>预约冲突时重新查询，或更换时段；暂时断网时保留原内容重试，并刷新预约核对结果。</li>
+      </ol>
+      <p>无需使用的待签到预约可取消。实际可用操作以刷新后的预约状态为准。</p>
+      <div class="actions"><button id="guide-pick-seat" class="secondary" type="button"${disabled(!next)}>开始找座</button>
+        <button id="guide-bookings" class="secondary" type="button">查看我的预约</button></div>
+    </details>
     <div class="heading"><label class="field full">搜索自习室<input id="room-search" type="search" value="${html(search)}" placeholder="自习室或教学楼"></label>
       <button id="clear-search" class="secondary" type="button"${disabled(!search)}>清空搜索</button></div>
     <div class="heading"><h2>按场景找座</h2><button id="reset-home" class="secondary" type="button">查看全部</button></div>
@@ -521,6 +545,8 @@ function renderHome() {
     cards();
   };
   on('pick-now', 'click', () => move('room', next.id));
+  on('guide-pick-seat', 'click', () => move('room', next.id));
+  on('guide-bookings', 'click', () => move('bookings'));
   on('room-search', 'input', event => changeSearch(event.target.value));
   on('clear-search', 'click', () => {
     changeSearch('');
@@ -717,7 +743,7 @@ function renderConfirm() {
       <div class="stats"><div><small>日期</small><strong>${html(draft.day)}</strong></div>
       <div><small>时间</small><strong>${html(draft.start)}–${html(draft.end)}</strong></div>
       <div><small>座位</small><strong>${html(seat.label)} 座</strong></div></div></article>
-    <section class="notice"><h2>预约须知</h2><p>签到窗口为开始前 ${rules.settings.check_in_early_minutes} 分钟至开始后 ${rules.settings.check_in_late_minutes} 分钟。预约到点结束。</p>
+    <section class="notice"><h2>预约须知</h2><p>签到窗口为开始前 ${rules.settings.check_in_early_minutes} 分钟至开始后 ${rules.settings.check_in_late_minutes} 分钟（含两端），且必须早于预约结束时刻。预约结束时不能再签到。</p>
     <p>暂离上限 ${rules.settings.leave_limit_minutes} 分钟。</p>
     <label class="check"><input type="checkbox" disabled>签到提醒（消息服务未开启）</label></section>
     <label class="check card"><input type="checkbox" id="agreement"${draft.agreed ? ' checked' : ''}>我已阅读预约与签到规则</label>
@@ -831,7 +857,8 @@ function paintBookings() {
     showSheet({
       title, cancel: '返回', confirm: `确认${title}`,
       content: `<p>${html(row.room_name)} · ${html(row.seat_label)} 座</p>
-        ${action === 'check-in' ? '<p>请确认本人已到场。系统将按服务器时间校验签到窗口。</p>' : ''}`,
+        ${action === 'check-in' ? `<p>请确认本人已到场。系统将按服务器时间校验签到窗口，且必须早于预约结束时刻。</p>
+          <p>预约结束：${stamp(row.end_at)}（北京时间）。结束时不能再签到。</p>` : ''}`,
       submit: async () => {
         try {
           if (action === 'cancel') await api(`/reservations/${urlId(id)}/cancel`, {});

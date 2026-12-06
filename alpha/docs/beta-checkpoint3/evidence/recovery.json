@@ -1,0 +1,37 @@
+{
+  "result": "passed",
+  "source_basis": "Day 2 ab71b8a89243a21b24196e4c60716d0151efbdbc plus recovery verifier",
+  "latest_second_stage_integration": "See current regression and process-smoke logs",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "executed_at": "2026-12-06T10:05:39.682264Z",
+  "schema_before": 1,
+  "schema_after": 5,
+  "state": "EXPIRED",
+  "audit_counts": {
+    "CHECKIN_EXPIRED": 1,
+    "RESERVATION_CREATED": 1
+  },
+  "integrity_check": "ok",
+  "source_unchanged": true,
+  "runs": [
+    {
+      "step": "upgrade",
+      "exit_code": 0
+    },
+    {
+      "step": "upgrade-replay",
+      "exit_code": 0
+    },
+    {
+      "step": "worker-first",
+      "exit_code": 0
+    },
+    {
+      "step": "worker-restart",
+      "exit_code": 0
+    }
+  ],
+  "http_service_started": false,
+  "non_author_acceptance": "pending"
+}
